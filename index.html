@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Madras</title>
+    <style>
+        /* Reset and Base Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Times New Roman", Times, serif;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* Top Header Image Container */
+        .header-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background-color: #fca000; /* Fallback matching header background color */
+        }
+
+        .header-banner {
+            width: 100%;
+            max-width: 1000px; /* Constrains full width stretch to keep crisp quality */
+            height: auto;
+            display: block;
+        }
+
+        /* Main Content Container */
+        .main-content {
+            text-align: center;
+            padding-top: 18px;
+        }
+
+        /* Group Containers for Links */
+        .link-section {
+            margin-bottom: 22px;
+        }
+
+        /* Text Headings */
+        .section-heading {
+            font-size: 14px;
+            font-weight: bold;
+            color: #000000;
+            margin: 0 0 12px 0;
+        }
+
+        /* Hyperlink Styling */
+        .web-link {
+            font-size: 14px;
+            color: #4b1182; /* Precise standard unvisited purple link color */
+            text-decoration: underline;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .web-link:hover {
+            color: #0000ee;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section using the provided banner image asset -->
+    <div class="header-container">
+        <img src="logo1.png" alt="University of Madras Banner" class="header-banner">
+    </div>
+
+    <!-- Main Links Content -->
+    <main class="main-content">
+        
+        <!-- University Website Section -->
+        <div class="link-section">
+            <h2 class="section-heading">For University Website</h2>
+            <a href="http://www.unom.ac.in" class="web-link">Click for Unom website</a>
+        </div>
+
+        <!-- Result Click Section -->
+        <div class="link-section">
+            <h2 class="section-heading">For Result Click</h2>
+            <a href="result.html" class="web-link">Result Server 1</a>
+            <br>
+            <a href="result.html" class="web-link">Result Server 2</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

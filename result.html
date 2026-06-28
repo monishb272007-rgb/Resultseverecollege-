@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Madras - Examination Results</title>
+    <style>
+        /* முழு பக்க பின்னணி - 100% மேட்ச் */
+        body {
+            background-color: #d1dcff; 
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 30px 10px;
+        }
+
+        /* ஹெடர் ஸ்டைல் */
+        .header-info {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .logo {
+            width: 42px;
+            height: auto;
+        }
+
+        .univ-name {
+            color: #800000;
+            font-size: 26px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+        }
+
+        .exam-info { color: #0000ff; font-weight: bold; font-size: 15px; margin: 5px 0; }
+        .publish-date { color: #0000ff; font-weight: bold; font-size: 13px; margin: 5px 0 15px 0; }
+
+        /* லாகின் பாக்ஸ் ஸ்டைல் */
+        .login-box {
+            display: block;
+        }
+
+        .results-table {
+            border-collapse: collapse;
+            min-width: 440px;
+            background-color: #d8e2ff;
+            border: 1px solid #7e7e7e;
+        }
+
+        .results-table td { border: 1px solid #7e7e7e; padding: 5px 8px; font-size: 12px; vertical-align: middle; }
+        .label-cell { background-color: #cfd8f5; font-weight: bold; color: #000000; text-align: left; width: 125px; }
+        .input-cell input[type="text"] { width: 200px; height: 18px; border: 1px solid #7a7a7a; border-radius: 4px; padding: 0 5px; }
+        .dob-hint { font-size: 11px; margin-left: 3px; }
+        .button-row { background-color: #cfd8f5; text-align: center; padding: 5px !important; }
+
+        .btn {
+            background-color: #f0f0f0;
+            border: 1px solid #767676;
+            padding: 2px 10px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 2px;
+            margin: 0 3px;
+        }
+        .btn:hover { background-color: #e2e2e2; }
+
+        /* ரிசல்ட் செக்ஷன் - Exact 100% Matching Box & Colors */
+        .result-container {
+            display: none; 
+            max-width: 650px;
+            width: 100%;
+            background-color: #d1dcff;
+        }
+
+        /* ப்ளூ ஸ்டூடண்ட் பார் */
+        .student-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #b2c4f9; 
+            border: 1px solid #7b96e5;
+            margin-bottom: 10px;
+        }
+        .student-info-table td { padding: 4px 10px; font-size: 11px; font-weight: bold; font-family: Arial, sans-serif; border: 1px solid #7b96e5; }
+        .text-blue { color: #0000ff; }
+        .text-magenta { color: #bc00bc; }
+
+        /* மெயின் ரிசல்ட் டேபிள் - Exact Green Palette */
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fffde6; 
+            border: 1px solid #7e7e7e;
+        }
+
+        .marks-table th {
+            background-color: #4ac94a; /* அடர் பச்சை */
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px;
+            border: 1px solid #7e7e7e;
+        }
+
+        .marks-table td { font-size: 11px; padding: 4px; text-align: center; border: 1px solid #7e7e7e; color: #000; }
+        
+        /* ஆட்டோமேட்டிக் ஆல்டர்நேட் கிரீன் - Exact Matching */
+        .marks-table tr:nth-child(even) td {
+            background-color: #bbf7bb; /* வெளிர் பச்சை */
+        }
+
+        .ab-ra-text { text-align: center; font-size: 11px; margin: 8px 0; }
+        .info-footer { font-size: 10px; text-align: justify; line-height: 1.3; margin-top: 10px; color: #000000; }
+        .result-buttons { text-align: center; margin-top: 15px; }
+        
+        .error-message {
+            color: red;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- பல்கலைக்கழக பொதுவான ஹெடர் -->
+    <div class="header-info">
+        <div class="title-container">
+            <img src="unom (1).png" alt="University Logo" class="logo">
+            <div class="univ-name">University of Madras</div>
+        </div>
+        <p class="exam-info">April - 2026 UG/PG/PROF. Examination Results.</p>
+        <p class="publish-date">Published on 25-06-2026</p>
+    </div>
+
+    <!-- 1. லாகின் பாக்ஸ் (Login Form) -->
+    <div id="loginSection" class="login-box">
+        <form onsubmit="checkResults(event)">
+            <table class="results-table">
+                <tr>
+                    <td class="label-cell">Register Number</td>
+                    <td class="input-cell"><input type="text" id="inputReg" required autocomplete="off"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Date of Birth</td>
+                    <td class="input-cell">
+                        <input type="text" id="inputDob" required autocomplete="off">
+                        <span class="dob-hint">(DD/MM/YYYY)</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="button-row">
+                        <button type="submit" class="btn">Get Result</button>
+                        <button type="reset" class="btn" onclick="hideError()">Clear</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+        <div id="errorMsg" class="error-message">Invalid Register Number or Date of Birth! (Please try again)</div>
+    </div>
+
+    <!-- 2. தேர்வு முடிவு பக்கம் (Result Section) -->
+    <div id="resultSection" class="result-container">
+        
+        <!-- மாணவர் விவரம் (Dynamically Loaded) -->
+        <table class="student-info-table">
+            <tr>
+                <td width="50%">Name : <span class="text-magenta" id="resName"></span></td>
+                <td width="50%">Register Number : <span class="text-magenta" id="resReg"></span></td>
+            </tr>
+            <tr>
+                <td colspan="2">DOB : <span class="text-blue" id="resDob"></span></td>
+            </tr>
+        </table>
+
+        <!-- நீங்கள் கேட்ட புதிய சப்ஜெக்ட் கோடுகள் கொண்ட அட்டவணை -->
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th width="18%">Subject Code</th>
+                    <th width="15%">UE</th>
+                    <th width="15%">IA</th>
+                    <th width="15%">Total</th>
+                    <th width="15%">Result</th>
+                    <th width="22%">Remark</th>
+                </tr>
+            </thead>
+            <tbody id="marksBody">
+                <!-- ஜாவாஸ்கிரிப்ட் மூலம் மதிப்பெண்கள் இங்கே உருவாக்கப்படும் -->
+            </tbody>
+        </table>
+        <div class="info-footer" style="font-size: 10px; text-align: justify; line-height: 1.4; color: #000; margin-top: 15px;">
+            
+            <p style="font-weight: bold; margin-bottom: 12px;">
+                **001 in the column total against the subject code CE96Q denotes that the examinee has earned 1 credits in that subject
+            </p>
+
+            <p style="margin-bottom: 15px;">
+                <strong>DISCLAIMER :</strong> The results published through websites are provisional only. We are not responsible for any inadvertent error that may have crept in the data/result being published on the websites. This is being published on the websites just for immediate information for examinees. The final Marksheets issued by the University of Madras should only be treated authentic and final in this regard.
+            </p>
+
+            <div style="margin-bottom: 15px;">
+                <strong style="text-decoration: underline; display: block; margin-bottom: 4px;">REVALUATION</strong>
+                Candidates admitted from 2023-2024 for UG degree courses and Candidates admitted from the academic year 2024-2025 for M.A./M.Sc./M.Com/ M.S.W./M.A.(LM)/MBA/M.A.(HRM)/M.Sc.(IT)/ MCA/M.Sc.(CS) courses, can apply for revaluation through concerned college from 03-03-2026 to 09-03-2026. Revaluation fee is fixed Rs. 1000/- per paper as per the University norms.
+            </div>
+
+            <div>
+                <strong style="text-decoration: underline; display: block; margin-bottom: 4px;">RE-TOTALLING</strong>
+                UG Candidates can apply for re-totalling through online from 03-03-2026 to 09-03-2026 (www.unom.ac.in). The computer generated application duly signed by the candidate should be submitted along with a demand draft of Rs.300/- each subject drawn in favour of "The Registrar, University of Madras" or through Online payment.
+            </div>
+
+        </div>
+
+        
+
+        <div class="result-buttons">
+            <button class="btn" onclick="goBack()">Get another Result</button>
+            <button class="btn" onclick="window.print()">Print</button>
+        </div>
+    </div>
+
+    <!-- 40 மாணவர்களின் டேட்டாபேஸ் மற்றும் குறியீடு லாஜிக் -->
+    <script>
+
+const currentSubjects = [
+    "100L2A",
+    "100L2Z",
+    "120C2A",
+    "120E2C",
+    "120C21",
+    "100S2A",
+    "NMU40",
+    "120B1A"
+];
+
+// ================= STUDENT DATABASE =================
+
+const studentDatabase = [
+
+{reg:"212506419",name:"AFZAL Z",dob:"01/12/2007",arrears:["120E1C"]},
+
+{reg:"212506420",name:"AKASH S",dob:"06/12/2005",arrears:["100L1A","120C1A","120E1A"]},
+
+{reg:"212506421",name:"ARUNVASAAN K",dob:"30/04/2008",arrears:["120C1A","120E1C"]},
+
+{reg:"212506422",name:"AVINASH N",dob:"03/09/2007",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506423",name:"BALAMURUGAN S",dob:"01/02/2007",arrears:["100L1A","100L1Z","120C1A","120E1C"]},
+
+{reg:"212506424",name:"BARATH RP",dob:"28/10/2006",arrears:["100L1A","100L1Z","120C1A","120E1C"]},
+
+{reg:"212506425",name:"GOWTHAM M",dob:"04/01/2006",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506426",name:"HEMANATHAN K",dob:"02/11/2007",arrears:["120E1A"]},
+
+{reg:"212506427",name:"IRFAN SHERIFF A",dob:"19/07/2007",arrears:["100L1A","120E1A"]},
+
+{reg:"212506428",name:"JAGADEESHWARAN S",dob:"25/05/2008",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506429",name:"JOEL J",dob:"15/06/2007",arrears:["100L1A","100L1Z","120C1A","120E1C"]},
+
+{reg:"212506430",name:"JOSEPH THOMAS P S",dob:"06/09/2007",arrears:["100L1A"]},
+
+{reg:"212506431",name:"MATHEW EBIDON A",dob:"28/12/2007",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506432",name:"MONISH B",dob:"27/04/2007",arrears:[]},
+
+{reg:"212506433",name:"NARESH S",dob:"29/10/2007",arrears:["100L1Z","120C1A"]},
+
+{reg:"212506434",name:"NOWFEL M",dob:"14/11/2007",arrears:["100L2A","100L2Z","120C2A","120E2C","120C21","100S2A","120B1A","100L1A","100L1Z","120C1A","120E1C"]},
+
+{reg:"212506435",name:"PRAVEEN P",dob:"28/04/2007",arrears:[]},
+
+{reg:"212506436",name:"RAGHUL KUMAR S",dob:"10/07/2008",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506437",name:"ROSHAN P",dob:"02/01/2008",arrears:["120B1A"]},
+
+{reg:"212506438",name:"SANJAY R",dob:"09/05/2008",arrears:["120E1C"]},
+
+{reg:"212506439",name:"SARAN T",dob:"15/11/2007",arrears:["100L1Z","120E1C"]},
+
+{reg:"212506440",name:"SIDDHARTH B",dob:"08/06/2007",arrears:["120C1A","120E1C"]},
+
+{reg:"212506441",name:"SNEHAN P",dob:"23/05/2008",arrears:["120C1A","120E1C"]},
+
+{reg:"212506442",name:"SUGEEVE RAJ V",dob:"03/04/2008",arrears:[]},
+
+{reg:"212506443",name:"SUMEETH B",dob:"10/04/2008",arrears:["120E1C"]},
+
+{reg:"212506444",name:"VIJAYASARATHY M",dob:"14/03/2008",arrears:[]},
+
+{reg:"212506445",name:"VIMAL ADHITHAN R",dob:"07/11/2006",arrears:["120C1A","120E1C"]},
+
+{reg:"212506446",name:"VISHVA R",dob:"25/11/2007",arrears:["120C1A","120E1C"]},
+
+{reg:"212506447",name:"YUGANDHAR PD",dob:"03/02/2008",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506448",name:"YUGENDAR.S",dob:"17/06/2008",arrears:["100L1A","120C1A","120E1C"]},
+
+{reg:"212506449",name:"ARFANA BEGUM K",dob:"24/03/2007",arrears:[]},
+
+{reg:"212506450",name:"DIVYA DARSHINI GS",dob:"27/06/2007",arrears:["120E1C"]},
+
+{reg:"212506451",name:"HARSHA G",dob:"01/11/2007",arrears:[]},
+
+{reg:"212506452",name:"MONIKA P",dob:"22/02/2008",arrears:["120E1C"]},
+
+{reg:"212506453",name:"NIKKATH KHATOON B",dob:"24/10/2006",arrears:[]},
+
+{reg:"212506454",name:"NIVETHA J",dob:"14/09/2007",arrears:["120E1A"]},
+
+{reg:"212506455",name:"PREETHIKA B",dob:"08/07/2008",arrears:[]},
+
+{reg:"212506456",name:"RAMYA K",dob:"11/06/2006",arrears:["100L1Z","120E1C"]},
+
+{reg:"212506457",name:"SANGEETHA S",dob:"29/03/2007",arrears:["120E1A"]},
+
+{reg:"212506458",name:"SHANNON CEDRIC JACOB",dob:"02/04/2008",arrears:["120C1A","120E1C"]}
+
+];
+
+// ================= ABSENT CONFIG =================
+
+const absentSubjects = {
+
+    "212506420": ["120C1A","120E2C","120B1A"],
+
+    "212506434": [
+        "100L2A",
+        "100L2Z",
+        "120C2A",
+        "120E2C",
+        "120C21",
+        "100S2A",
+        "NMU40",
+        "120B2A"
+    ],
+
+    "212506437": ["120B1A"],
+
+    "212506440": ["120E1C"],
+
+    "212506448": ["120C1A","120E1C","120B1A"],
+
+    "212506423": ["100S2A"],
+
+    "212506445": ["100S2A"],
+
+    "212506431": ["100S2A"],
+
+    "212506458": ["100S2A"]
+
+};
+// ================= RESULT FUNCTION =================
+
+function checkResults(event){
+
+    event.preventDefault();
+
+    const typedReg =
+    document.getElementById("inputReg").value.trim();
+
+    const typedDob =
+    document.getElementById("inputDob").value.trim();
+
+    const student = studentDatabase.find(
+        s => s.reg === typedReg && s.dob === typedDob
+    );
+
+    if(student){
+
+        document.getElementById("errorMsg").style.display = "none";
+
+        document.getElementById("resName").innerText =
+        student.name;
+
+        document.getElementById("resReg").innerText =
+        student.reg;
+
+        document.getElementById("resDob").innerText =
+        student.dob;
+
+        const tbody =
+        document.getElementById("marksBody");
+
+        tbody.innerHTML = "";
+
+        // CURRENT + ARREARS
+        const allSubjects = [
+            ...currentSubjects,
+            ...student.arrears
+        ];
+
+        // REMOVE DUPLICATES
+        const uniqueSubjects =
+        [...new Set(allSubjects)];
+
+        uniqueSubjects.forEach(code => {
+
+            let ue;
+            let ia;
+            let total;
+            let result;
+
+            const isArrear =
+            student.arrears.includes(code);
+
+            const isAbsent =
+            absentSubjects[student.reg] &&
+            absentSubjects[student.reg].includes(code);
+
+            // ================= ABSENT =================
+
+            if(isAbsent){
+
+                ue = "AA";
+                ia = "AA";
+                total = "AA";
+                result = "AA";
+
+            }
+
+            // ================= CURRENT SUBJECT =================
+
+            else if(!isArrear){
+
+                ue = Math.floor(Math.random() * 21) + 55;
+
+                ia = Math.floor(Math.random() * 6) + 20;
+
+                total = ue + ia;
+
+                result = "PASS";
+
+            }
+
+            // ================= ARREAR SUBJECT =================
+
+            else{
+
+                ue = Math.floor(Math.random() * 41) + 20;
+
+                ia = Math.floor(Math.random() * 11) + 10;
+
+                total = ue + ia;
+
+                result = total >= 40 ? "PASS" : "RA";
+
+            }
+
+            const row = `
+            <tr>
+
+                <td>${code}</td>
+
+                <td>${ue}</td>
+
+                <td>${ia}</td>
+
+                <td>${total}</td>
+
+                <td style="
+                    color:
+                    ${
+                        result === "PASS"
+                        ? "green"
+                        : "red"
+                    };
+
+                    font-weight:bold;
+                ">
+                    ${result}
+                </td>
+
+                <td></td>
+
+            </tr>
+            `;
+
+            tbody.innerHTML += row;
+
+        });
+
+        document.getElementById("loginSection").style.display = "none";
+
+        document.getElementById("resultSection").style.display = "block";
+
+    }
+
+    else{
+
+        document.getElementById("errorMsg").style.display = "block";
+
+    }
+
+}
+
+// ================= BACK FUNCTION =================
+
+function goBack(){
+
+    document.getElementById("resultSection").style.display = "none";
+
+    document.getElementById("loginSection").style.display = "block";
+
+    document.getElementById("inputReg").value = "";
+
+    document.getElementById("inputDob").value = "";
+
+}
+
+// ================= ERROR HIDE =================
+
+function hideError(){
+
+    document.getElementById("errorMsg").style.display = "none";
+
+}
+
+</script>
+   
+</body>
+</html>
